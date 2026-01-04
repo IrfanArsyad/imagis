@@ -238,11 +238,11 @@ docker compose exec imagis bun -e "
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
 const prisma = new PrismaClient();
-bcrypt.hash('admin123', 10).then(hash => {
+bcrypt.hash('password', 10).then(hash => {
   prisma.user.upsert({
-    where: { email: 'admin@imagis.local' },
+    where: { email: 'admin@imagis.com' },
     update: {},
-    create: { email: 'admin@imagis.local', password: hash, name: 'Admin', isAdmin: true }
+    create: { email: 'admin@imagis.com', password: hash, name: 'Admin', isAdmin: true }
   }).then(() => { console.log('Admin user created!'); process.exit(0); });
 });
 "
@@ -261,12 +261,10 @@ docker compose logs -f
 
 ### Default Admin Credentials
 
-After running the setup above:
-
 | Field | Value |
 |-------|-------|
-| Email | `admin@imagis.local` |
-| Password | `admin123` |
+| Email | `admin@imagis.com` |
+| Password | `password` |
 
 > ⚠️ **Important:** Change the default password after first login!
 
