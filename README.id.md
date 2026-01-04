@@ -11,8 +11,8 @@
 <p align="center">
   <a href="#tentang">Tentang</a> •
   <a href="#fitur">Fitur</a> •
+  <a href="#benchmark">Benchmark</a> •
   <a href="#instalasi">Instalasi</a> •
-  <a href="#penggunaan">Penggunaan</a> •
   <a href="#api">API</a> •
   <a href="#docker">Docker</a>
 </p>
@@ -66,6 +66,22 @@ Imagis adalah layanan image hosting yang bisa di-host sendiri (self-hosted), dir
 | **Database** | SQLite via Prisma ORM |
 | **Image Processing** | Sharp |
 | **Autentikasi** | JWT (HTTP-only cookies) + API Keys |
+
+## Benchmark
+
+Performa diuji pada environment development lokal:
+
+| Operasi | Waktu | Catatan |
+|---------|-------|---------|
+| Serve Gambar | ~2-3ms | Serving file langsung |
+| Resize On-the-fly | ~26ms | Request pertama (processing) |
+| Resize (cached) | ~2-4ms | Request berikutnya |
+| Thumbnail | ~2-4ms | Thumbnail 200x200 |
+| Upload (1080p) | ~40-60ms | Gambar JPEG 13KB |
+| Penggunaan Memory | ~9MB | RSS saat idle |
+| Concurrent (10 req) | ~5.5ms avg | Request paralel |
+
+> Benchmark dilakukan dengan Bun runtime. Hasil dapat berbeda tergantung hardware dan ukuran gambar.
 
 ## Instalasi
 

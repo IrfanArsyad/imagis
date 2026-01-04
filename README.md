@@ -11,8 +11,8 @@
 <p align="center">
   <a href="#about">About</a> •
   <a href="#features">Features</a> •
+  <a href="#benchmark">Benchmark</a> •
   <a href="#installation">Installation</a> •
-  <a href="#usage">Usage</a> •
   <a href="#api">API</a> •
   <a href="#docker">Docker</a>
 </p>
@@ -66,6 +66,22 @@ Imagis is a self-hosted image hosting service designed for developers, bloggers,
 | **Database** | SQLite via Prisma ORM |
 | **Image Processing** | Sharp |
 | **Authentication** | JWT (HTTP-only cookies) + API Keys |
+
+## Benchmark
+
+Performance tested on local development environment:
+
+| Operation | Time | Notes |
+|-----------|------|-------|
+| Image Serve | ~2-3ms | Direct file serving |
+| On-the-fly Resize | ~26ms | First request (processing) |
+| Resize (cached) | ~2-4ms | Subsequent requests |
+| Thumbnail | ~2-4ms | 200x200 thumbnail |
+| Upload (1080p) | ~40-60ms | 13KB JPEG image |
+| Memory Usage | ~9MB | RSS at idle |
+| Concurrent (10 req) | ~5.5ms avg | Parallel requests |
+
+> Benchmark performed with Bun runtime. Results may vary based on hardware and image size.
 
 ## Installation
 
