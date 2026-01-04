@@ -9,16 +9,39 @@
 </p>
 
 <p align="center">
+  <a href="#about">About</a> •
   <a href="#features">Features</a> •
-  <a href="#tech-stack">Tech Stack</a> •
   <a href="#installation">Installation</a> •
   <a href="#usage">Usage</a> •
-  <a href="#api">API</a>
+  <a href="#api">API</a> •
+  <a href="#docker">Docker</a>
+</p>
+
+<p align="center">
+  <b>Language:</b> English | <a href="README.id.md">Indonesia</a>
 </p>
 
 ---
 
 ![Imagis Dashboard](screenshoot/Admin.png)
+
+## About
+
+Imagis is a self-hosted image hosting service designed for developers, bloggers, and teams who need full control over their image assets without relying on third-party services.
+
+### Why Self-hosted?
+
+- **Privacy** - Your images stay on your own server
+- **No Limits** - No upload or bandwidth restrictions from third parties
+- **Full Control** - Manage users, storage, and access as needed
+- **API Integration** - Easy to integrate with your apps or CMS
+
+### Use Cases
+
+- Personal image hosting for blogs or websites
+- Asset management for development teams
+- Backend image storage for mobile/web applications
+- Private alternative to services like Imgur or Cloudinary
 
 ## Features
 
@@ -266,7 +289,7 @@ docker compose logs -f
 | Email | `admin@imagis.com` |
 | Password | `password` |
 
-> ⚠️ **Important:** Change the default password after first login!
+> **Important:** Change the default password after first login!
 
 ### Docker Compose File
 
@@ -308,7 +331,7 @@ volumes:
 ### Create Additional Users
 
 ```bash
-# Create a new admin user
+# Create a new user
 docker compose exec imagis bun -e "
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
@@ -367,5 +390,5 @@ MIT License - feel free to use this project for personal or commercial purposes.
 ---
 
 <p align="center">
-  Made with ❤️ using Bun, NestJS, and React
+  Made with Bun, NestJS, and React
 </p>
