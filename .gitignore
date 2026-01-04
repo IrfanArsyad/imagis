@@ -42,10 +42,3 @@ Thumbs.db
 # Uploads (user data)
 uploads/*
 !uploads/.gitkeep
-
-# AI assistants
-.claude
-
-# Internal dev files
-task.md
-CLAUDE.md

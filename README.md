@@ -45,17 +45,17 @@ Imagis is a self-hosted image hosting service designed for developers, bloggers,
 
 ## Features
 
-- **Image Upload & Management** - Upload, organize, and manage your images with ease
+- **Image Upload & Management** - Upload, organize, and manage your images
 - **Folder Organization** - Create folders to organize your images
 - **On-the-fly Resizing** - Resize images dynamically via URL parameters
-- **Thumbnail Generation** - Automatic thumbnail generation for faster loading
-- **Share Links** - Create shareable links with optional password protection
-- **API Key Authentication** - Secure API access for external integrations
+- **Thumbnail Generation** - Automatic thumbnail generation
+- **Share Links** - Shareable links with optional password protection
+- **API Key Authentication** - Secure API access for integrations
 - **User Management** - Multi-user support with admin controls
 - **Storage Quotas** - Set storage limits per user
-- **Dark/Light Mode** - Beautiful UI with theme support
-- **Drag & Drop Upload** - Easy drag-and-drop or paste to upload
-- **Bulk Operations** - Select and manage multiple images at once
+- **Dark/Light Mode** - Theme support
+- **Drag & Drop Upload** - Easy upload with drag-and-drop or paste
+- **Bulk Operations** - Manage multiple images at once
 
 ## Tech Stack
 
@@ -69,8 +69,6 @@ Imagis is a self-hosted image hosting service designed for developers, bloggers,
 
 ## Benchmark
 
-Performance tested on local development environment:
-
 | Operation            | Time       | Notes                      |
 | -------------------- | ---------- | -------------------------- |
 | Image Serve          | ~2-3ms     | Direct file serving        |
@@ -81,94 +79,41 @@ Performance tested on local development environment:
 | Memory Usage         | ~9MB       | RSS at idle                |
 | Concurrent (10 req)  | ~5.5ms avg | Parallel requests          |
 
-> Benchmark performed with Bun runtime. Results may vary based on hardware and image size.
-
 ## Installation
 
 ### Prerequisites
 
 - [Bun](https://bun.sh) v1.0 or later
-- Node.js 18+ (optional, for compatibility)
 
 ### Quick Start
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/imagis.git
+git clone https://github.com/IrfanArsyad/imagis.git
 cd imagis
-
-# Install dependencies
 bun install
-
-# Setup environment
 cp .env.example .env
-# Edit .env with your settings
-
-# Run database migrations
 bun run db:migrate
-
-# Build frontend
 bun run build:web
-
-# Start the server
 bun run dev
 ```
 
 ### Environment Variables
 
-Create a `.env` file in the root directory:
-
 ```env
-# Database
 DATABASE_URL="file:./dev.db"
-
-# JWT Secret (generate a random string)
 JWT_SECRET="your-super-secret-jwt-key"
-
-# Server
 PORT=3000
 NODE_ENV=development
-
-# Frontend URL (for CORS)
-FRONTEND_URL="http://localhost:5173"
 ```
-
-## Usage
-
-### Running the Server
-
-```bash
-# Development mode
-bun run dev
-
-# Production mode
-bun run start
-
-# With custom port
-PORT=7171 bun run dev
-```
-
-### Available Commands
-
-| Command               | Description                              |
-| --------------------- | ---------------------------------------- |
-| `bun run dev`         | Start backend server (default port 3000) |
-| `bun run dev:web`     | Start frontend dev server (port 5173)    |
-| `bun run build:web`   | Build frontend for production            |
-| `bun run db:migrate`  | Run Prisma migrations                    |
-| `bun run db:studio`   | Open Prisma Studio                       |
 
 ## API
 
 ### Authentication
 
-Imagis supports two authentication methods:
-
-1. **JWT Token** (Cookie-based for web)
-2. **API Key** (Header-based for external apps)
+1. **JWT Token** - Cookie-based for web
+2. **API Key** - Header-based for external apps
 
 ```bash
-# Using API Key
 curl -X POST \
   -H "X-API-Key: your_api_key" \
   -F "file=@image.png" \
@@ -177,26 +122,17 @@ curl -X POST \
 
 ### Endpoints
 
-#### Auth
-
-| Method | Endpoint                | Description              |
-| ------ | ----------------------- | ------------------------ |
-| POST   | `/auth/login`           | Login and get JWT token  |
-| POST   | `/auth/logout`          | Logout and clear session |
-| POST   | `/auth/forgot-password` | Request password reset   |
-| POST   | `/auth/reset-password`  | Reset password with token|
-
 #### Images
 
-| Method | Endpoint                      | Description                   |
-| ------ | ----------------------------- | ----------------------------- |
-| POST   | `/images/upload`              | Upload image (multipart)      |
-| GET    | `/images`                     | List user's images            |
-| GET    | `/i/:filename`                | Serve image (public)          |
-| GET    | `/i/:filename?w=200&h=200`    | Resize on-the-fly             |
-| GET    | `/i/:filename?thumb=true`     | Get thumbnail                 |
-| DELETE | `/images/:id`                 | Delete image                  |
-| POST   | `/images/bulk-delete`         | Delete multiple images        |
+| Method | Endpoint                      | Description           |
+| ------ | ----------------------------- | --------------------- |
+| POST   | `/images/upload`              | Upload image          |
+| GET    | `/images`                     | List user's images    |
+| GET    | `/i/:filename`                | Serve image (public)  |
+| GET    | `/i/:filename?w=200&h=200`    | Resize on-the-fly     |
+| GET    | `/i/:filename?thumb=true`     | Get thumbnail         |
+| DELETE | `/images/:id`                 | Delete image          |
+| POST   | `/images/bulk-delete`         | Delete multiple       |
 
 #### Folders
 
@@ -222,62 +158,19 @@ curl -X POST \
 | GET    | `/shares`    | List share links     |
 | GET    | `/s/:token`  | Access shared image  |
 
-### Image Transformations
-
-Transform images on-the-fly using URL parameters:
-
-```
-# Resize to specific dimensions
-/i/image.png?w=800&h=600
-
-# Resize width only (maintain aspect ratio)
-/i/image.png?w=400
-
-# Get thumbnail (200x200)
-/i/image.png?thumb=true
-```
-
-## Project Structure
-
-```
-imagis/
-├── src/                  # Backend (NestJS)
-│   ├── auth/             # Authentication module
-│   ├── users/            # Users module
-│   ├── images/           # Images module (core)
-│   ├── folders/          # Folders module
-│   ├── api-keys/         # API Keys module
-│   ├── shares/           # Share links module
-│   ├── admin/            # Admin module
-│   ├── prisma/           # Prisma service
-│   └── common/           # Shared guards, decorators
-├── web/                  # Frontend (React + Vite)
-│   └── src/
-│       ├── components/   # UI components
-│       ├── pages/        # Page components
-│       ├── contexts/     # React contexts
-│       └── lib/          # Utilities
-├── prisma/               # Database schema
-├── uploads/              # Image storage
-└── screenshoot/          # Screenshots
-```
-
 ## Docker
 
-### Quick Start with Docker
+### Quick Start
 
 ```bash
-# 1. Clone repository
-git clone https://github.com/yourusername/imagis.git
+git clone https://github.com/IrfanArsyad/imagis.git
 cd imagis
-
-# 2. Set JWT secret (important for security!)
 export JWT_SECRET=$(openssl rand -hex 32)
-
-# 3. Build and run
 docker compose up -d --build
+```
 
-# 4. Wait for container to start, then create admin user
+Create admin user:
+```bash
 docker compose exec imagis bun -e "
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
@@ -290,125 +183,38 @@ bcrypt.hash('password', 10).then(hash => {
   }).then(() => { console.log('Admin user created!'); process.exit(0); });
 });
 "
-
-# 5. View logs
-docker compose logs -f
 ```
 
-### Access the App
-
-| URL                          | Description      |
-| ---------------------------- | ---------------- |
-| http://localhost:7171        | Main application |
-| http://localhost:7171/login  | Login page       |
-| http://localhost:7171/admin  | Admin panel      |
-
-### Default Admin Credentials
+### Default Credentials
 
 | Field    | Value              |
 | -------- | ------------------ |
 | Email    | `admin@imagis.com` |
 | Password | `password`         |
 
-> **Important:** Change the default password after first login!
+### Commands
 
-### Docker Compose File
-
-The `docker-compose.yml` configuration:
-
-```yaml
-services:
-  imagis:
-    build: .
-    container_name: imagis
-    ports:
-      - "7171:7171"
-    volumes:
-      - imagis-uploads:/app/uploads
-      - imagis-data:/app/prisma
-    environment:
-      - PORT=7171
-      - NODE_ENV=production
-      - DATABASE_URL=file:/app/prisma/imagis.db
-      - JWT_SECRET=${JWT_SECRET:-change-this-secret-key}
-    restart: unless-stopped
-
-volumes:
-  imagis-uploads:
-  imagis-data:
-```
-
-### Docker Commands Reference
-
-| Command                          | Description                |
-| -------------------------------- | -------------------------- |
-| `docker compose up -d --build`   | Build and start container  |
-| `docker compose down`            | Stop container             |
-| `docker compose logs -f`         | View live logs             |
-| `docker compose restart`         | Restart container          |
-| `docker compose exec imagis sh`  | Enter container shell      |
-| `docker compose down -v`         | Stop and delete all data   |
-
-### Create Additional Users
-
-```bash
-docker compose exec imagis bun -e "
-const { PrismaClient } = require('@prisma/client');
-const bcrypt = require('bcrypt');
-const prisma = new PrismaClient();
-bcrypt.hash('yourpassword', 10).then(hash => {
-  prisma.user.create({
-    data: {
-      email: 'newuser@example.com',
-      password: hash,
-      name: 'New User',
-      isAdmin: false
-    }
-  }).then(u => { console.log('User created:', u.email); process.exit(0); });
-});
-"
-```
+| Command                          | Description               |
+| -------------------------------- | ------------------------- |
+| `docker compose up -d --build`   | Build and start           |
+| `docker compose down`            | Stop                      |
+| `docker compose logs -f`         | View logs                 |
+| `docker compose restart`         | Restart                   |
+| `docker compose down -v`         | Stop and delete all data  |
 
 ### Backup & Restore
 
 ```bash
-# Backup database
+# Backup
 docker compose exec imagis cat /app/prisma/imagis.db > backup.db
-
-# Backup uploads
 docker compose cp imagis:/app/uploads ./uploads-backup
 
-# Restore database
+# Restore
 docker compose cp backup.db imagis:/app/prisma/imagis.db
-docker compose restart
-
-# Restore uploads
 docker compose cp ./uploads-backup/. imagis:/app/uploads/
+docker compose restart
 ```
-
-### Change Port
-
-To use a different port, edit `docker-compose.yml`:
-
-```yaml
-ports:
-  - "8080:7171"  # Access via http://localhost:8080
-```
-
-## Admin Panel
-
-Access the admin panel at `/admin` to:
-- View system statistics
-- Monitor server disk usage
-- Manage users and storage quotas
-- Grant/revoke admin permissions
 
 ## License
 
-MIT License - feel free to use this project for personal or commercial purposes.
-
----
-
-<p align="center">
-  Made with Bun, NestJS, and React
-</p>
+MIT License
