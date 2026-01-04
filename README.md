@@ -59,27 +59,27 @@ Imagis is a self-hosted image hosting service designed for developers, bloggers,
 
 ## Tech Stack
 
-| Category | Technology |
-|----------|------------|
-| **Backend** | Bun + NestJS + TypeScript |
-| **Frontend** | React + Vite + Tailwind CSS |
-| **Database** | SQLite via Prisma ORM |
-| **Image Processing** | Sharp |
-| **Authentication** | JWT (HTTP-only cookies) + API Keys |
+| Category              | Technology                          |
+| --------------------- | ----------------------------------- |
+| **Backend**           | Bun + NestJS + TypeScript           |
+| **Frontend**          | React + Vite + Tailwind CSS         |
+| **Database**          | SQLite via Prisma ORM               |
+| **Image Processing**  | Sharp                               |
+| **Authentication**    | JWT (HTTP-only cookies) + API Keys  |
 
 ## Benchmark
 
 Performance tested on local development environment:
 
-| Operation | Time | Notes |
-|-----------|------|-------|
-| Image Serve | ~2-3ms | Direct file serving |
-| On-the-fly Resize | ~26ms | First request (processing) |
-| Resize (cached) | ~2-4ms | Subsequent requests |
-| Thumbnail | ~2-4ms | 200x200 thumbnail |
-| Upload (1080p) | ~40-60ms | 13KB JPEG image |
-| Memory Usage | ~9MB | RSS at idle |
-| Concurrent (10 req) | ~5.5ms avg | Parallel requests |
+| Operation            | Time       | Notes                      |
+| -------------------- | ---------- | -------------------------- |
+| Image Serve          | ~2-3ms     | Direct file serving        |
+| On-the-fly Resize    | ~26ms      | First request (processing) |
+| Resize (cached)      | ~2-4ms     | Subsequent requests        |
+| Thumbnail            | ~2-4ms     | 200x200 thumbnail          |
+| Upload (1080p)       | ~40-60ms   | 13KB JPEG image            |
+| Memory Usage         | ~9MB       | RSS at idle                |
+| Concurrent (10 req)  | ~5.5ms avg | Parallel requests          |
 
 > Benchmark performed with Bun runtime. Results may vary based on hardware and image size.
 
@@ -150,13 +150,13 @@ PORT=7171 bun run dev
 
 ### Available Commands
 
-| Command | Description |
-|---------|-------------|
-| `bun run dev` | Start backend server (default port 3000) |
-| `bun run dev:web` | Start frontend dev server (port 5173) |
-| `bun run build:web` | Build frontend for production |
-| `bun run db:migrate` | Run Prisma migrations |
-| `bun run db:studio` | Open Prisma Studio |
+| Command               | Description                              |
+| --------------------- | ---------------------------------------- |
+| `bun run dev`         | Start backend server (default port 3000) |
+| `bun run dev:web`     | Start frontend dev server (port 5173)    |
+| `bun run build:web`   | Build frontend for production            |
+| `bun run db:migrate`  | Run Prisma migrations                    |
+| `bun run db:studio`   | Open Prisma Studio                       |
 
 ## API
 
@@ -178,44 +178,49 @@ curl -X POST \
 ### Endpoints
 
 #### Auth
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/auth/login` | Login and get JWT token |
-| POST | `/auth/logout` | Logout and clear session |
-| POST | `/auth/forgot-password` | Request password reset |
-| POST | `/auth/reset-password` | Reset password with token |
+
+| Method | Endpoint                | Description              |
+| ------ | ----------------------- | ------------------------ |
+| POST   | `/auth/login`           | Login and get JWT token  |
+| POST   | `/auth/logout`          | Logout and clear session |
+| POST   | `/auth/forgot-password` | Request password reset   |
+| POST   | `/auth/reset-password`  | Reset password with token|
 
 #### Images
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/images/upload` | Upload image (multipart/form-data) |
-| GET | `/images` | List user's images |
-| GET | `/i/:filename` | Serve image (public) |
-| GET | `/i/:filename?w=200&h=200` | Resize on-the-fly |
-| GET | `/i/:filename?thumb=true` | Get thumbnail |
-| DELETE | `/images/:id` | Delete image |
-| POST | `/images/bulk-delete` | Delete multiple images |
+
+| Method | Endpoint                      | Description                   |
+| ------ | ----------------------------- | ----------------------------- |
+| POST   | `/images/upload`              | Upload image (multipart)      |
+| GET    | `/images`                     | List user's images            |
+| GET    | `/i/:filename`                | Serve image (public)          |
+| GET    | `/i/:filename?w=200&h=200`    | Resize on-the-fly             |
+| GET    | `/i/:filename?thumb=true`     | Get thumbnail                 |
+| DELETE | `/images/:id`                 | Delete image                  |
+| POST   | `/images/bulk-delete`         | Delete multiple images        |
 
 #### Folders
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/folders` | Create folder |
-| GET | `/folders` | List folders |
-| DELETE | `/folders/:id` | Delete folder |
+
+| Method | Endpoint        | Description    |
+| ------ | --------------- | -------------- |
+| POST   | `/folders`      | Create folder  |
+| GET    | `/folders`      | List folders   |
+| DELETE | `/folders/:id`  | Delete folder  |
 
 #### API Keys
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api-keys` | Create API key |
-| GET | `/api-keys` | List API keys |
-| DELETE | `/api-keys/:id` | Revoke API key |
+
+| Method | Endpoint         | Description     |
+| ------ | ---------------- | --------------- |
+| POST   | `/api-keys`      | Create API key  |
+| GET    | `/api-keys`      | List API keys   |
+| DELETE | `/api-keys/:id`  | Revoke API key  |
 
 #### Shares
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/shares` | Create share link |
-| GET | `/shares` | List share links |
-| GET | `/s/:token` | Access shared image |
+
+| Method | Endpoint     | Description          |
+| ------ | ------------ | -------------------- |
+| POST   | `/shares`    | Create share link    |
+| GET    | `/shares`    | List share links     |
+| GET    | `/s/:token`  | Access shared image  |
 
 ### Image Transformations
 
@@ -237,24 +242,24 @@ Transform images on-the-fly using URL parameters:
 ```
 imagis/
 ├── src/                  # Backend (NestJS)
-│   ├── auth/            # Authentication module
-│   ├── users/           # Users module
-│   ├── images/          # Images module (core)
-│   ├── folders/         # Folders module
-│   ├── api-keys/        # API Keys module
-│   ├── shares/          # Share links module
-│   ├── admin/           # Admin module
-│   ├── prisma/          # Prisma service
-│   └── common/          # Shared guards, decorators
-├── web/                 # Frontend (React + Vite)
+│   ├── auth/             # Authentication module
+│   ├── users/            # Users module
+│   ├── images/           # Images module (core)
+│   ├── folders/          # Folders module
+│   ├── api-keys/         # API Keys module
+│   ├── shares/           # Share links module
+│   ├── admin/            # Admin module
+│   ├── prisma/           # Prisma service
+│   └── common/           # Shared guards, decorators
+├── web/                  # Frontend (React + Vite)
 │   └── src/
-│       ├── components/  # UI components
-│       ├── pages/       # Page components
-│       ├── contexts/    # React contexts
-│       └── lib/         # Utilities
-├── prisma/              # Database schema
-├── uploads/             # Image storage
-└── screenshoot/         # Screenshots
+│       ├── components/   # UI components
+│       ├── pages/        # Page components
+│       ├── contexts/     # React contexts
+│       └── lib/          # Utilities
+├── prisma/               # Database schema
+├── uploads/              # Image storage
+└── screenshoot/          # Screenshots
 ```
 
 ## Docker
@@ -292,18 +297,18 @@ docker compose logs -f
 
 ### Access the App
 
-| URL | Description |
-|-----|-------------|
-| http://localhost:7171 | Main application |
-| http://localhost:7171/login | Login page |
-| http://localhost:7171/admin | Admin panel |
+| URL                          | Description      |
+| ---------------------------- | ---------------- |
+| http://localhost:7171        | Main application |
+| http://localhost:7171/login  | Login page       |
+| http://localhost:7171/admin  | Admin panel      |
 
 ### Default Admin Credentials
 
-| Field | Value |
-|-------|-------|
-| Email | `admin@imagis.com` |
-| Password | `password` |
+| Field    | Value              |
+| -------- | ------------------ |
+| Email    | `admin@imagis.com` |
+| Password | `password`         |
 
 > **Important:** Change the default password after first login!
 
@@ -317,10 +322,10 @@ services:
     build: .
     container_name: imagis
     ports:
-      - "7171:7171"    # Access via http://localhost:7171
+      - "7171:7171"
     volumes:
-      - imagis-uploads:/app/uploads    # Persist uploaded images
-      - imagis-data:/app/prisma        # Persist database
+      - imagis-uploads:/app/uploads
+      - imagis-data:/app/prisma
     environment:
       - PORT=7171
       - NODE_ENV=production
@@ -335,19 +340,18 @@ volumes:
 
 ### Docker Commands Reference
 
-| Command | Description |
-|---------|-------------|
-| `docker compose up -d --build` | Build and start container |
-| `docker compose down` | Stop container |
-| `docker compose logs -f` | View live logs |
-| `docker compose restart` | Restart container |
-| `docker compose exec imagis sh` | Enter container shell |
-| `docker compose down -v` | Stop and delete all data |
+| Command                          | Description                |
+| -------------------------------- | -------------------------- |
+| `docker compose up -d --build`   | Build and start container  |
+| `docker compose down`            | Stop container             |
+| `docker compose logs -f`         | View live logs             |
+| `docker compose restart`         | Restart container          |
+| `docker compose exec imagis sh`  | Enter container shell      |
+| `docker compose down -v`         | Stop and delete all data   |
 
 ### Create Additional Users
 
 ```bash
-# Create a new user
 docker compose exec imagis bun -e "
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
@@ -358,7 +362,7 @@ bcrypt.hash('yourpassword', 10).then(hash => {
       email: 'newuser@example.com',
       password: hash,
       name: 'New User',
-      isAdmin: false  // Set to true for admin
+      isAdmin: false
     }
   }).then(u => { console.log('User created:', u.email); process.exit(0); });
 });

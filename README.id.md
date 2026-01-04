@@ -59,27 +59,27 @@ Imagis adalah layanan image hosting yang bisa di-host sendiri (self-hosted), dir
 
 ## Tech Stack
 
-| Kategori | Teknologi |
-|----------|-----------|
-| **Backend** | Bun + NestJS + TypeScript |
-| **Frontend** | React + Vite + Tailwind CSS |
-| **Database** | SQLite via Prisma ORM |
-| **Image Processing** | Sharp |
-| **Autentikasi** | JWT (HTTP-only cookies) + API Keys |
+| Kategori              | Teknologi                           |
+| --------------------- | ----------------------------------- |
+| **Backend**           | Bun + NestJS + TypeScript           |
+| **Frontend**          | React + Vite + Tailwind CSS         |
+| **Database**          | SQLite via Prisma ORM               |
+| **Image Processing**  | Sharp                               |
+| **Autentikasi**       | JWT (HTTP-only cookies) + API Keys  |
 
 ## Benchmark
 
 Performa diuji pada environment development lokal:
 
-| Operasi | Waktu | Catatan |
-|---------|-------|---------|
-| Serve Gambar | ~2-3ms | Serving file langsung |
-| Resize On-the-fly | ~26ms | Request pertama (processing) |
-| Resize (cached) | ~2-4ms | Request berikutnya |
-| Thumbnail | ~2-4ms | Thumbnail 200x200 |
-| Upload (1080p) | ~40-60ms | Gambar JPEG 13KB |
-| Penggunaan Memory | ~9MB | RSS saat idle |
-| Concurrent (10 req) | ~5.5ms avg | Request paralel |
+| Operasi              | Waktu      | Catatan                    |
+| -------------------- | ---------- | -------------------------- |
+| Serve Gambar         | ~2-3ms     | Serving file langsung      |
+| Resize On-the-fly    | ~26ms      | Request pertama            |
+| Resize (cached)      | ~2-4ms     | Request berikutnya         |
+| Thumbnail            | ~2-4ms     | Thumbnail 200x200          |
+| Upload (1080p)       | ~40-60ms   | Gambar JPEG 13KB           |
+| Penggunaan Memory    | ~9MB       | RSS saat idle              |
+| Concurrent (10 req)  | ~5.5ms avg | Request paralel            |
 
 > Benchmark dilakukan dengan Bun runtime. Hasil dapat berbeda tergantung hardware dan ukuran gambar.
 
@@ -150,13 +150,13 @@ PORT=7171 bun run dev
 
 ### Perintah yang Tersedia
 
-| Perintah | Deskripsi |
-|----------|-----------|
-| `bun run dev` | Jalankan backend server (default port 3000) |
-| `bun run dev:web` | Jalankan frontend dev server (port 5173) |
-| `bun run build:web` | Build frontend untuk production |
-| `bun run db:migrate` | Jalankan migrasi Prisma |
-| `bun run db:studio` | Buka Prisma Studio |
+| Perintah              | Deskripsi                                |
+| --------------------- | ---------------------------------------- |
+| `bun run dev`         | Jalankan backend server (default 3000)   |
+| `bun run dev:web`     | Jalankan frontend dev server (port 5173) |
+| `bun run build:web`   | Build frontend untuk production          |
+| `bun run db:migrate`  | Jalankan migrasi Prisma                  |
+| `bun run db:studio`   | Buka Prisma Studio                       |
 
 ## API
 
@@ -178,44 +178,49 @@ curl -X POST \
 ### Endpoints
 
 #### Auth
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/auth/login` | Login dan dapatkan JWT token |
-| POST | `/auth/logout` | Logout dan hapus session |
-| POST | `/auth/forgot-password` | Request reset password |
-| POST | `/auth/reset-password` | Reset password dengan token |
+
+| Method | Endpoint                | Deskripsi                   |
+| ------ | ----------------------- | --------------------------- |
+| POST   | `/auth/login`           | Login dan dapatkan JWT      |
+| POST   | `/auth/logout`          | Logout dan hapus session    |
+| POST   | `/auth/forgot-password` | Request reset password      |
+| POST   | `/auth/reset-password`  | Reset password dengan token |
 
 #### Images
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/images/upload` | Upload gambar (multipart/form-data) |
-| GET | `/images` | Daftar gambar user |
-| GET | `/i/:filename` | Serve gambar (public) |
-| GET | `/i/:filename?w=200&h=200` | Resize on-the-fly |
-| GET | `/i/:filename?thumb=true` | Dapatkan thumbnail |
-| DELETE | `/images/:id` | Hapus gambar |
-| POST | `/images/bulk-delete` | Hapus banyak gambar |
+
+| Method | Endpoint                      | Deskripsi               |
+| ------ | ----------------------------- | ----------------------- |
+| POST   | `/images/upload`              | Upload gambar           |
+| GET    | `/images`                     | Daftar gambar user      |
+| GET    | `/i/:filename`                | Serve gambar (public)   |
+| GET    | `/i/:filename?w=200&h=200`    | Resize on-the-fly       |
+| GET    | `/i/:filename?thumb=true`     | Dapatkan thumbnail      |
+| DELETE | `/images/:id`                 | Hapus gambar            |
+| POST   | `/images/bulk-delete`         | Hapus banyak gambar     |
 
 #### Folders
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/folders` | Buat folder |
-| GET | `/folders` | Daftar folder |
-| DELETE | `/folders/:id` | Hapus folder |
+
+| Method | Endpoint        | Deskripsi     |
+| ------ | --------------- | ------------- |
+| POST   | `/folders`      | Buat folder   |
+| GET    | `/folders`      | Daftar folder |
+| DELETE | `/folders/:id`  | Hapus folder  |
 
 #### API Keys
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/api-keys` | Buat API key |
-| GET | `/api-keys` | Daftar API keys |
-| DELETE | `/api-keys/:id` | Cabut API key |
+
+| Method | Endpoint         | Deskripsi      |
+| ------ | ---------------- | -------------- |
+| POST   | `/api-keys`      | Buat API key   |
+| GET    | `/api-keys`      | Daftar API key |
+| DELETE | `/api-keys/:id`  | Cabut API key  |
 
 #### Shares
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| POST | `/shares` | Buat share link |
-| GET | `/shares` | Daftar share links |
-| GET | `/s/:token` | Akses gambar yang di-share |
+
+| Method | Endpoint     | Deskripsi             |
+| ------ | ------------ | --------------------- |
+| POST   | `/shares`    | Buat share link       |
+| GET    | `/shares`    | Daftar share links    |
+| GET    | `/s/:token`  | Akses gambar di-share |
 
 ### Transformasi Gambar
 
@@ -237,24 +242,24 @@ Transformasi gambar on-the-fly menggunakan parameter URL:
 ```
 imagis/
 ├── src/                  # Backend (NestJS)
-│   ├── auth/            # Modul autentikasi
-│   ├── users/           # Modul users
-│   ├── images/          # Modul images (core)
-│   ├── folders/         # Modul folders
-│   ├── api-keys/        # Modul API Keys
-│   ├── shares/          # Modul share links
-│   ├── admin/           # Modul admin
-│   ├── prisma/          # Prisma service
-│   └── common/          # Guards, decorators bersama
-├── web/                 # Frontend (React + Vite)
+│   ├── auth/             # Modul autentikasi
+│   ├── users/            # Modul users
+│   ├── images/           # Modul images (core)
+│   ├── folders/          # Modul folders
+│   ├── api-keys/         # Modul API Keys
+│   ├── shares/           # Modul share links
+│   ├── admin/            # Modul admin
+│   ├── prisma/           # Prisma service
+│   └── common/           # Guards, decorators
+├── web/                  # Frontend (React + Vite)
 │   └── src/
-│       ├── components/  # Komponen UI
-│       ├── pages/       # Komponen halaman
-│       ├── contexts/    # React contexts
-│       └── lib/         # Utilities
-├── prisma/              # Schema database
-├── uploads/             # Penyimpanan gambar
-└── screenshoot/         # Screenshots
+│       ├── components/   # Komponen UI
+│       ├── pages/        # Komponen halaman
+│       ├── contexts/     # React contexts
+│       └── lib/          # Utilities
+├── prisma/               # Schema database
+├── uploads/              # Penyimpanan gambar
+└── screenshoot/          # Screenshots
 ```
 
 ## Docker
@@ -292,18 +297,18 @@ docker compose logs -f
 
 ### Akses Aplikasi
 
-| URL | Deskripsi |
-|-----|-----------|
-| http://localhost:7171 | Aplikasi utama |
-| http://localhost:7171/login | Halaman login |
-| http://localhost:7171/admin | Panel admin |
+| URL                          | Deskripsi        |
+| ---------------------------- | ---------------- |
+| http://localhost:7171        | Aplikasi utama   |
+| http://localhost:7171/login  | Halaman login    |
+| http://localhost:7171/admin  | Panel admin      |
 
 ### Kredensial Admin Default
 
-| Field | Value |
-|-------|-------|
-| Email | `admin@imagis.com` |
-| Password | `password` |
+| Field    | Value              |
+| -------- | ------------------ |
+| Email    | `admin@imagis.com` |
+| Password | `password`         |
 
 > **Penting:** Ganti password default setelah login pertama!
 
@@ -317,10 +322,10 @@ services:
     build: .
     container_name: imagis
     ports:
-      - "7171:7171"    # Akses via http://localhost:7171
+      - "7171:7171"
     volumes:
-      - imagis-uploads:/app/uploads    # Persist gambar yang diupload
-      - imagis-data:/app/prisma        # Persist database
+      - imagis-uploads:/app/uploads
+      - imagis-data:/app/prisma
     environment:
       - PORT=7171
       - NODE_ENV=production
@@ -335,19 +340,18 @@ volumes:
 
 ### Referensi Perintah Docker
 
-| Perintah | Deskripsi |
-|----------|-----------|
-| `docker compose up -d --build` | Build dan jalankan container |
-| `docker compose down` | Hentikan container |
-| `docker compose logs -f` | Lihat logs live |
-| `docker compose restart` | Restart container |
-| `docker compose exec imagis sh` | Masuk ke shell container |
-| `docker compose down -v` | Hentikan dan hapus semua data |
+| Perintah                         | Deskripsi                   |
+| -------------------------------- | --------------------------- |
+| `docker compose up -d --build`   | Build dan jalankan          |
+| `docker compose down`            | Hentikan container          |
+| `docker compose logs -f`         | Lihat logs live             |
+| `docker compose restart`         | Restart container           |
+| `docker compose exec imagis sh`  | Masuk ke shell container    |
+| `docker compose down -v`         | Hentikan dan hapus data     |
 
 ### Buat User Tambahan
 
 ```bash
-# Buat user baru
 docker compose exec imagis bun -e "
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
@@ -358,7 +362,7 @@ bcrypt.hash('yourpassword', 10).then(hash => {
       email: 'newuser@example.com',
       password: hash,
       name: 'New User',
-      isAdmin: false  // Set ke true untuk admin
+      isAdmin: false
     }
   }).then(u => { console.log('User created:', u.email); process.exit(0); });
 });
