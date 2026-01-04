@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String      @id @default(uuid())
+  email                String      @unique
+  password             String
+  name                 String?
+  isAdmin              Boolean     @default(false)
+  storageLimit         Int         @default(104857600) // 100MB default
+  passwordResetToken   String?
+  passwordResetExpires DateTime?
+  images               Image[]
+  folders              Folder[]
+  apiKeys              ApiKey[]
+  shareLinks           ShareLink[]
+  tags                 Tag[]
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+}
+
+model Folder {
+  id        String   @id @default(uuid())
+  name      String
+  path      String   // Full path like /photos/2024/vacation
+  parentId  String?
+  parent    Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[] @relation("FolderTree")
+  images    Image[]
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, path])
+}
+
+model Image {
+  id           String      @id @default(uuid())
+  filename     String      @unique
+  originalName String
+  mimeType     String
+  size         Int
+  width        Int?
+  height       Int?
+  userId       String
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId     String?
+  folder       Folder?     @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  isPublic     Boolean     @default(true)
+  shareLinks   ShareLink[]
+  tags         ImageTag[]
+  createdAt    DateTime    @default(now())
+}
+
+model Tag {
+  id        String     @id @default(uuid())
+  name      String
+  color     String     @default("#6366f1")
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  images    ImageTag[]
+  createdAt DateTime   @default(now())
+
+  @@unique([userId, name])
+}
+
+model ImageTag {
+  id        String   @id @default(uuid())
+  imageId   String
+  image     Image    @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  tagId     String
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([imageId, tagId])
+}
+
+model ApiKey {
+  id        String    @id @default(uuid())
+  key       String    @unique
+  name      String
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastUsed  DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model ShareLink {
+  id        String    @id @default(uuid())
+  token     String    @unique
+  imageId   String
+  image     Image     @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  password  String?   // Optional password protection
+  expiresAt DateTime? // Optional expiration
+  views     Int       @default(0)
+  createdAt DateTime  @default(now())
+}

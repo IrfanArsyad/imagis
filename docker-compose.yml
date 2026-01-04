@@ -1,0 +1,22 @@
+services:
+  imagis:
+    build: .
+    container_name: imagis
+    ports:
+      - "7171:7171"
+    volumes:
+      # Persist uploaded images
+      - imagis-uploads:/app/uploads
+      # Persist database
+      - imagis-data:/app/prisma
+    environment:
+      - PORT=7171
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/prisma/imagis.db
+      - JWT_SECRET=${JWT_SECRET:-change-this-to-a-secure-secret-key}
+      - UPLOAD_DIR=/app/uploads
+    restart: unless-stopped
+
+volumes:
+  imagis-uploads:
+  imagis-data:
