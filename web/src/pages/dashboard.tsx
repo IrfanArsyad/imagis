@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { useAuth } from '@/contexts/auth-context';
 import { api } from '@/lib/api';
 import type { Folder } from '@/lib/api';
@@ -190,16 +191,24 @@ export function DashboardPage() {
       queryClient.invalidateQueries({ queryKey: ['images'] });
       queryClient.invalidateQueries({ queryKey: ['stats'] });
       queryClient.invalidateQueries({ queryKey: ['folders'] });
+      toast.success('Image deleted');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Failed to delete image');
     },
   });
 
   const bulkDeleteMutation = useMutation({
     mutationFn: (ids: string[]) => api.images.bulkDelete(ids),
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['images'] });
       queryClient.invalidateQueries({ queryKey: ['stats'] });
       queryClient.invalidateQueries({ queryKey: ['folders'] });
       clearSelection();
+      toast.success(`${variables.length} image(s) deleted`);
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Failed to delete images');
     },
   });
 
@@ -207,9 +216,13 @@ export function DashboardPage() {
     mutationFn: async ({ ids, isPublic }: { ids: string[]; isPublic: boolean }) => {
       await Promise.all(ids.map((id) => api.images.updateVisibility(id, isPublic)));
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['images'] });
       clearSelection();
+      toast.success(`${variables.ids.length} image(s) set to ${variables.isPublic ? 'public' : 'private'}`);
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Failed to update visibility');
     },
   });
 
@@ -229,14 +242,22 @@ export function DashboardPage() {
       navigator.clipboard.writeText(shareUrl);
       setCopiedId(`share-${data.id}`);
       setTimeout(() => setCopiedId(null), 2000);
+      toast.success('Share link copied to clipboard');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Failed to create share link');
     },
   });
 
   const visibilityMutation = useMutation({
     mutationFn: ({ id, isPublic }: { id: string; isPublic: boolean }) =>
       api.images.updateVisibility(id, isPublic),
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['images'] });
+      toast.success(variables.isPublic ? 'Image set to public' : 'Image set to private');
+    },
+    onError: (error: Error) => {
+      toast.error(error.message || 'Failed to update visibility');
     },
   });
 
@@ -856,6 +877,7 @@ export function DashboardPage() {
                               isPublic: !image.isPublic,
                             });
                           }}
+                          disabled={visibilityMutation.isPending}
                         >
                           {image.isPublic ? (
                             <Eye className="w-4 h-4" />
@@ -870,6 +892,7 @@ export function DashboardPage() {
                             e.stopPropagation();
                             deleteMutation.mutate(image.id);
                           }}
+                          disabled={deleteMutation.isPending}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
@@ -990,6 +1013,7 @@ export function DashboardPage() {
                               isPublic: !image.isPublic,
                             });
                           }}
+                          disabled={visibilityMutation.isPending}
                         >
                           {image.isPublic ? (
                             <EyeOff className="w-4 h-4" />
@@ -1005,6 +1029,7 @@ export function DashboardPage() {
                             e.stopPropagation();
                             deleteMutation.mutate(image.id);
                           }}
+                          disabled={deleteMutation.isPending}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
